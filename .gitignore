@@ -1,0 +1,12 @@
+.dotnet/
+**/bin/
+**/obj/
+**/TestResults/
+.vs/
+.idea/
+.playwright-mcp/
+*.user
+*.suo
+.env
+.env.*
+!.env.example

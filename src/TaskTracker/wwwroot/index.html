@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task tracker | Bright Factory</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Bright Factory / Demo 01</p>
+      <h1>Small tasks.<br>Visible progress.</h1>
+      <p class="intro">A tiny task tracker built on ASP.NET Core. The app is the product;
+        the repeatable path from issue to reviewed change is the factory.</p>
+    </header>
+
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-heading">
+        <h2 id="board-title">Task tracker</h2>
+        <span id="counts">Loading tasks...</span>
+      </div>
+      <form id="create-task">
+        <label for="title">New task</label>
+        <div class="input-row">
+          <input id="title" name="title" required maxlength="200"
+            placeholder="What needs to happen?" autocomplete="off">
+          <button type="submit">Add task</button>
+        </div>
+      </form>
+      <p id="feedback" role="status" aria-live="polite"></p>
+      <ul id="tasks" aria-label="Tasks"></ul>
+      <p id="empty" hidden>No tasks yet. Add one to get started.</p>
+    </section>
+
+    <section class="factory" aria-labelledby="factory-title">
+      <h2 id="factory-title">The delivery line</h2>
+      <ol>
+        <li>Write an issue</li>
+        <li>Agent builds</li>
+        <li>Checks run</li>
+        <li>Human reviews</li>
+      </ol>
+      <p>Low autonomy: people steer and approve each change.</p>
+    </section>
+
+    <footer>
+      <p>Synthetic demo. Tasks are shared by all visitors and reset when the app restarts.
+        No sign-in or durable storage. Do not enter personal or sensitive information.</p>
+      <a href="https://github.com/jplane/bff-test">View the factory on GitHub</a>
+    </footer>
+  </main>
+</body>
+</html>

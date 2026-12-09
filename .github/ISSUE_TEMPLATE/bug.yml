@@ -1,0 +1,35 @@
+name: Test-backed bug fix
+description: One reproducible bug in the task-tracker demo.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens?
+      description: Describe the current behavior and the expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include an example request or browser steps.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Write observable outcomes that a regression test can prove.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Scope boundaries
+      value: |
+        In scope: src/TaskTracker/ and focused regression tests.
+        Out of scope: authentication, persistence, infrastructure, dependencies, and factory controls.
+    validations:
+      required: true
