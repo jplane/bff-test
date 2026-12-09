@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Testing;
 using TaskTracker;
 
@@ -41,6 +42,40 @@ public sealed class TaskApiTests : IDisposable
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Empty((await _client.GetFromJsonAsync<TaskItem[]>("/api/tasks"))!);
+    }
+
+    [Theory]
+    [InlineData(201)]
+    [InlineData(1000)]
+    public async Task CreateTaskRejectsOverlongTitlesWithoutChangingExistingTasks(int length)
+    {
+        var existingResponse = await _client.PostAsJsonAsync("/api/tasks", new { title = "Keep this task" });
+        var existing = await existingResponse.Content.ReadFromJsonAsync<TaskItem>();
+
+        var response = await _client.PostAsJsonAsync("/api/tasks", new { title = new string('a', length) });
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<HttpValidationProblemDetails>();
+        Assert.NotNull(problem);
+        Assert.Contains("title", problem.Errors.Keys);
+        var tasks = await _client.GetFromJsonAsync<TaskItem[]>("/api/tasks");
+        Assert.NotNull(tasks);
+        Assert.Equal(existing, Assert.Single(tasks));
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(200)]
+    public async Task CreateTaskAppliesLengthLimitAfterTrimming(int length)
+    {
+        var title = new string('a', length);
+
+        var response = await _client.PostAsJsonAsync("/api/tasks", new { title = $"  {title} \t" });
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var task = await response.Content.ReadFromJsonAsync<TaskItem>();
+        Assert.NotNull(task);
+        Assert.Equal(title, task.Title);
     }
 
     [Fact]
