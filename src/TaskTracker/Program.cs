@@ -15,7 +15,8 @@ app.MapGet("/api/tasks", (TaskStore store) => Results.Ok(store.GetAll()));
 
 app.MapPost("/api/tasks", (CreateTaskRequest request, TaskStore store) =>
 {
-    if (string.IsNullOrWhiteSpace(request.Title))
+    var title = request.Title?.Trim();
+    if (string.IsNullOrEmpty(title))
     {
         return Results.ValidationProblem(new Dictionary<string, string[]>
         {
@@ -23,7 +24,15 @@ app.MapPost("/api/tasks", (CreateTaskRequest request, TaskStore store) =>
         });
     }
 
-    var task = store.Create(request.Title.Trim());
+    if (title.Length > 200)
+    {
+        return Results.ValidationProblem(new Dictionary<string, string[]>
+        {
+            ["title"] = ["Task titles must be 200 characters or fewer."]
+        });
+    }
+
+    var task = store.Create(title);
     return Results.Created($"/api/tasks/{task.Id}", task);
 });
 
